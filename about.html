@@ -174,19 +174,19 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
   transition:color .4s ease;pointer-events:none;
 }
 .site-nav.show{color:var(--nav-brown)}
-.site-nav .nav-pill{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:calc(100% - var(--nav-gutter)*2);background:rgba(235,225,210,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-radius:60px;padding:12px 28px;pointer-events:auto;box-shadow:0 0 0 rgba(0,0,0,0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease,box-shadow .4s ease}
+.site-nav .nav-pill{gap:24px;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:calc(100% - var(--nav-gutter)*2);background:rgba(235,225,210,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);border-radius:60px;padding:12px 28px;pointer-events:auto;box-shadow:0 0 0 rgba(0,0,0,0);transition:background .4s ease,backdrop-filter .4s ease,-webkit-backdrop-filter .4s ease,box-shadow .4s ease}
 .site-nav.show .nav-pill{background:rgba(235,225,210,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 16px rgba(0,0,0,.08)}
 .site-nav.dk{color:var(--nav-brown)}
 .site-nav>*{pointer-events:auto}
 .site-nav .nav-pill>*{pointer-events:auto}
 .site-nav .brand{
-  display:flex;align-items:center;font-family:var(--font-brand);font-weight:300;
+  flex:none;display:flex;align-items:center;font-family:var(--font-brand);font-weight:300;
   font-size:clamp(24px,2.3vw,34px);text-transform:lowercase;letter-spacing:-.02em;
   line-height:1;color:inherit;text-decoration:none;
 }
 .site-nav .brand img{height:20px;margin-right:20px;transition:filter .4s ease}
-.site-nav__links{display:flex;align-items:center;gap:clamp(18px,2.6vw,42px)}
-.site-nav__links a{color:inherit;text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.site-nav__links{display:flex;align-items:center;gap:clamp(14px,1.4vw,28px);white-space:nowrap}
+.site-nav__links a{color:inherit;text-decoration:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .site-nav__links a.site-nav__cta{display:inline-flex;align-items:center;letter-spacing:.24em;border:1px solid currentColor;padding:.95em 1.6em;transition:background .4s,color .4s}
 .site-nav__cta:hover{background:var(--nav-sand);color:var(--nav-brown)}
 #mb{display:none;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:10px 0;cursor:pointer}
@@ -195,12 +195,13 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
   position:fixed;inset:0;z-index:55;background:var(--nav-brown);color:var(--nav-sand);
   display:flex;flex-direction:column;justify-content:center;padding:calc(80px + env(safe-area-inset-top,0px)) var(--nav-gutter) calc(30px + env(safe-area-inset-bottom,0px));gap:clamp(12px,3vh,28px);
   clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.16,1,.3,1);
+  overflow-y:auto;
 }
 #menu.on{clip-path:inset(0)}
 #menu a{font-family:var(--font-brand);font-weight:300;text-transform:lowercase;letter-spacing:-.02em;font-size:clamp(32px,11vw,14vw);line-height:.95;color:inherit;text-decoration:none}
 #menu .menu-footer{margin-top:auto;display:flex;align-items:center;gap:10px;font-family:var(--font-brand);font-size:clamp(16px,4vw,24px);text-transform:lowercase;letter-spacing:-.02em;opacity:.5}
 
-@media (max-width:1100px){
+@media (max-width:1439px){
   .site-nav__links a,.site-nav__cta{display:none !important}
   .site-nav__links{gap:0}
   #mb{display:block}
@@ -276,7 +277,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .project__inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto}
 .project__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem 4rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
 .project__title{font-family:var(--font-display);font-weight:300;font-size:clamp(2.5rem,6.4vw,6rem);line-height:.95;letter-spacing:-.03em;margin-top:1.2rem}
-.project__desc{color:var(--muted);max-width:32rem}
+.project__desc{color:var(--muted);max-width:32rem;white-space:pre-line}
+.tile--plan .tile__btn img{object-fit:contain;padding:.6rem}
 .specs{margin-top:1.6rem}
 .specs div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-top:1px solid var(--line);font-size:.98rem}
 .specs div:last-child{border-bottom:1px solid var(--line)}
@@ -769,6 +771,9 @@ const PANORAMA_ROOT = '360/';              /* ✏️ root folder for all 360° i
    the first try and the others are never requested. */
 const PANORAMA_EXTS = ['png'];
 const TRY_LOCAL_IMAGES_FIRST = true;
+/* Real projects, read live from the Arnet app. Which ones appear is decided
+   there: SHOWCASE_TOKENS in arnet-web-app/main.py. */
+const SHOWCASE_URL = 'https://app.arnet.do/api/showcase';
 
 const HERO_IMAGES = {
   tall:  { local: IMAGE_ROOT + 'casa-en-las-montanas/front.png',       label: 'Modern house exterior' },
@@ -921,7 +926,7 @@ function hydrateImage(img, { local, placeholder, label }) {
 }
 
 const sourcesFor = (project, item) => ({
-  local: `${IMAGE_ROOT}${project.folder}/${item.file}`,
+  local: item.url || `${IMAGE_ROOT}${project.folder}/${item.file}`,
   placeholder: item.placeholder,
   label: item.label
 });
@@ -936,17 +941,17 @@ function renderHero() {
 function tileHTML(p, im, i) {
   const main = i === 0;
   return `
-    <figure class="tile${main ? ' tile--main' : ''}">
+    <figure class="tile${main ? ' tile--main' : ''}${im.plan ? ' tile--plan' : ''}">
       <button type="button" class="tile__btn" data-project="${p.id}" data-index="${i}" aria-label="Enlarge image: ${esc(im.label)}">
         <img alt="${esc(p.title)}: ${esc(im.label)}" width="1400" height="1050" decoding="async"
              ${main && p.number === '01' ? '' : 'loading="lazy"'}
-             data-local="${esc(`${IMAGE_ROOT}${p.folder}/${im.file}`)}"
+             data-local="${esc(sourcesFor(p, im).local)}"
              data-placeholder="${esc(im.placeholder || '')}"
              data-label="${esc(im.label)}">
       </button>
       <figcaption class="tile__cap">${esc(im.label)}</figcaption>
       <span class="tile__zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span>
-      ${main ? `
+      ${main && p.scenes.length ? `
       <button type="button" class="tile__360" data-action="view360" data-project="${p.id}" data-scene="${p.scenes[0].id}">
         <span class="dot"><svg class="i" aria-hidden="true"><use href="#i-360"/></svg></span>View 360°
       </button>` : ''}
@@ -967,7 +972,7 @@ function renderProjects() {
           <h2 class="project__title" id="${p.id}-title">${esc(p.title)}</h2>
         </div>
         <div>
-          <p class="project__desc">${esc(p.description)}</p>
+          <p class="project__desc">${richText(p.description)}</p>
           <dl class="specs">${p.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         </div>
       </header>
@@ -975,9 +980,9 @@ function renderProjects() {
         ${p.images.map((im, i) => tileHTML(p, im, i)).join('')}
       </div>
       <div class="project__actions">
-        <button type="button" class="btn btn--primary" data-action="view360" data-project="${p.id}" data-scene="${p.scenes[0].id}">
+        ${p.scenes.length ? `<button type="button" class="btn btn--primary" data-action="view360" data-project="${p.id}" data-scene="${p.scenes[0].id}">
           <svg class="i btn__icon" aria-hidden="true"><use href="#i-360"/></svg>View 360°
-        </button>
+        </button>` : ''}
         <button type="button" class="btn btn--ghost" data-action="gallery" data-project="${p.id}">
           Open gallery <span class="btn__count" aria-label="${p.images.length} images">${p.images.length}</span>
         </button>
@@ -987,6 +992,48 @@ function renderProjects() {
 
   $$('#projects-root img[data-label]').forEach(img =>
     hydrateImage(img, { local: img.dataset.local, placeholder: img.dataset.placeholder, label: img.dataset.label }));
+}
+
+/* Escapes a description and turns its [word](url) markup into links */
+function richText(text) {
+  return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+
+/* ── Projects from the database ─────────────────────────────────────── */
+const STYLE_NAMES = { modern: 'Moderno', contemporary: 'Contemporáneo', industrial: 'Industrial', minimalist: 'Minimalista' };
+
+function toProject({ property, floor_plan, rooms }) {
+  const style = property.property_style || '';
+  const styleName = STYLE_NAMES[style] || style.charAt(0).toUpperCase() + style.slice(1);
+  const images = rooms.filter(r => r.photo || r.pano)
+    .map(r => ({ url: r.photo || r.pano, label: r.name }));
+  /* the floor plan joins the gallery only when it completes a row */
+  if (floor_plan && images.length % 4 === 0) images.push({ url: floor_plan, label: 'Plano', plan: true });
+  return {
+    id: 'proyecto-' + property.token,
+    title: property.name,
+    kicker: styleName,
+    description: (property.description || '').replace(/\r/g, '').trim(),
+    specs: [['Location', property.location], ['Built area', property.built_area], ['Style', styleName]]
+      .filter(([, v]) => v && v !== 'Sin especificar'),
+    scenes: rooms.map((r, i) => ({ id: 'room-' + i, label: r.name, url: r.pano })).filter(s => s.url),
+    images
+  };
+}
+
+async function loadShowcase() {
+  const res = await fetch(SHOWCASE_URL);
+  if (!res.ok) throw new Error(`Showcase request failed: ${res.status}`);
+  const added = (await res.json()).projects.map(toProject).filter(p => p.images.length);
+  if (!added.length) return;
+
+  PROJECTS.unshift(...added);
+  PROJECTS.forEach((p, i) => { p.number = pad(i + 1); p.theme = i % 2 ? 'dark' : 'light'; });
+  const links = added.map(p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`).join('');
+  $('.site-nav__links').insertAdjacentHTML('afterbegin', links);
+  $('#menu').insertAdjacentHTML('afterbegin', links);
+  renderProjects();
 }
 
 /* =====================================================================
@@ -1120,7 +1167,7 @@ function setMenu(open) {
 mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('on')) setMenu(false); });
-window.matchMedia('(min-width:1101px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+window.matchMedia('(min-width:1440px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 const NAV_OFFSET = 72;
 const wrapperEl = document.getElementById('scroll-wrapper');
@@ -1147,6 +1194,8 @@ document.addEventListener('click', ev => {
 renderHero();
 renderProjects();
 navTone();
+/* the samples are already on screen, so a failure here leaves a working page */
+loadShowcase().catch(error => console.error('Could not load projects from the app.', error));
 $('#year').textContent = new Date().getFullYear();
 
 
@@ -1184,6 +1233,8 @@ const Pano360 = (() => {
      Structure: PANORAMA_ROOT + project.folder + "/" + sceneId + "." + ext
      e.g. 360/casa-en-las-montanas/living-room.jpg, then .jpeg, .png, ... */
   function sceneUrls(project, sceneId) {
+    const scene = project.scenes.find(s => s.id === sceneId);
+    if (scene && scene.url) return [scene.url];
     return PANORAMA_EXTS.map(ext => `${PANORAMA_ROOT}${project.folder}/${sceneId}.${ext}`);
   }
 
@@ -1196,6 +1247,7 @@ const Pano360 = (() => {
       if (i >= urls.length) return done(null);
       const url = urls[i++];
       const probe = new Image();
+      probe.crossOrigin = 'anonymous';   /* same mode Pannellum will use */
       probe.onload  = () => done(url);
       probe.onerror = attempt;
       probe.src = url;
@@ -1457,6 +1509,10 @@ const Pano360 = (() => {
   addEventListener('scroll', ()=>{scrollY = window.scrollY;},{passive:true});
   addEventListener('load', ()=>{document.body.style.height = wrapper.offsetHeight + 'px';});
   document.body.style.height = wrapper.offsetHeight + 'px';
+  /* projects arrive after load and change the page height */
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => { document.body.style.height = wrapper.offsetHeight + 'px'; }).observe(wrapper);
+  }
   tick();
 })();
 </script>

@@ -196,6 +196,34 @@ nav .btn{padding:.95em 1.6em}
 #portfolio .p2{margin-top:clamp(90px,15vw,240px)}
 #portfolio .p3{margin-top:clamp(30px,5vw,80px)}
 #portfolio .p4{margin-top:clamp(60px,10vw,160px)}
+/* testimonials */
+#testi{background:var(--br);color:var(--bg);padding-top:clamp(100px,16vh,200px);padding-bottom:clamp(90px,14vh,180px)}
+#testi h2{font-size:clamp(46px,7vw,112px);color:var(--wh)}
+#testi .tc{margin-top:clamp(48px,8vw,110px)}
+/* every slide shares one grid cell, so the section is always as tall as the
+   longest quote and the page height never jumps between slides */
+#testi .tc-track{display:grid;overflow:hidden;touch-action:pan-y}
+#testi figure{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,56px);opacity:0;visibility:hidden;transform:translateX(56px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,1,.3,1),visibility 0s .9s}
+#testi figure.before{transform:translateX(-56px)}
+#testi figure.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .15s,transform 1.2s cubic-bezier(.16,1,.3,1) .15s,visibility 0s}
+#testi blockquote{font-family:var(--brand);font-weight:300;font-size:clamp(23px,2.5vw,40px);line-height:1.35;letter-spacing:-.01em;max-width:30ch;text-wrap:pretty}
+#testi blockquote:before{content:"\201C";display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(90px,10vw,170px);line-height:.8;height:.5em;margin-bottom:.12em;opacity:.45}
+/* the trial brand face has no digits, only watermark glyphs */
+#testi .num{font-family:var(--ui)}
+#testi figcaption{display:flex;align-items:center;gap:18px}
+#testi .av{flex:none;width:58px;height:58px;display:grid;place-items:center;border:1px solid rgba(232,220,196,.45);border-radius:999px;font-family:var(--brand);font-size:20px;letter-spacing:.04em}
+#testi figcaption strong{display:block;font-weight:400;font-size:clamp(15px,1.2vw,18px);color:var(--wh)}
+#testi figcaption span span{display:block;margin-top:6px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+#testi .tc-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid rgba(232,220,196,.25)}
+#testi .tc-dots{display:flex;gap:10px}
+#testi .tc-dots button{width:44px;height:24px;border:0;background:none;color:inherit;cursor:pointer;display:flex;align-items:center}
+#testi .tc-dots button:before{content:"";width:100%;height:1px;background:currentColor;opacity:.3;transition:opacity .4s,height .4s}
+#testi .tc-dots button[aria-current="true"]:before{opacity:1;height:3px}
+#testi .tc-arrows{display:flex;gap:12px}
+#testi .tc-arrows button{width:52px;height:52px;border:1px solid rgba(232,220,196,.45);border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
+#testi .tc-arrows button:hover{background:var(--bg);color:var(--br)}
+#testi .tc-arrows svg{width:18px;height:18px}
+#testi button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 /* drone */
 #drone{background:var(--bg);padding-top:clamp(100px,16vh,200px);padding-bottom:clamp(100px,16vh,200px)}
 #drone h2{font-size:clamp(48px,10vw,160px);max-width:11ch;color:var(--bk)}
@@ -320,7 +348,7 @@ section{overflow-x:clip}
  #tour .tour-card{margin-top:44px}#tour .ring{width:26vw}
  .fr:after{inset:-9px 9px 9px -9px}
 }
-@media(prefers-reduced-motion:reduce){.m,.m .im,.sc:after{transition:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.m,.m .im,.sc:after{transition:none;animation:none}#testi figure,#testi figure.on{transition:none;transform:none}}
 </style></head><body>
 <nav><div class="nav-pill"><a href="#hero" class="brand"><img src="/style/images/logo/arnet_logo.png" style="height: 20px; margin-right: 20px;" alt="" fetchpriority="high">arnet dominicana</a><div><a href="#pano">Recorridos</a><a href="#render">Renders</a><a href="#portfolio">Portfolio</a><a href="#drone">Drone</a><a href="#end">Contacto</a><a href="https://app.arnet.do/" class="btn o">¡Ingresa ya!</a><button id="mb" aria-expanded="false">Menú</button></div></div></nav>
 <div id="menu"><a href="#pano">recorridos</a><a href="#render">renders</a><a href="#portfolio">portfolio</a><a href="#drone">drone</a><a href="#end">contacto</a><a href="#tour">tour</a><a href="https://app.arnet.do/" target="_blank" rel="noopener noreferrer">¡Ingresa ya!</a><div class="menu-footer"><img src="/style/images/logo/arnet_logo.png" alt="" loading="lazy" decoding="async" style="height:18px;width:auto">arnet dominicana</div></div>
@@ -427,10 +455,36 @@ section{overflow-x:clip}
  </div>
 </section>
 
+<!-- TESTIMONIOS -->
+<section id="testi" data-t="d">
+ <div class="g">
+  <div style="--d:1/5;--r:1;--m:1/-1"><p class="eb">07 — Testimonios</p><h2 style="margin-top:clamp(28px,4vw,64px)" data-s="-.04">Lo que dicen nuestros clientes</h2></div>
+  <div class="tc" style="--d:6/13;--r:1;--m:1/-1" role="region" aria-roledescription="carrusel" aria-label="Testimonios de clientes">
+   <div class="tc-track">
+    <figure class="on">
+     <blockquote>Ha sido muy agradable y profesional. Han atendido y corregido mis observaciones para lograr el mejor resultado posible. Muy satisfechos con el resultado.</blockquote>
+     <figcaption><span class="av" aria-hidden="true">LM</span><span><strong>Lina Murillo</strong><span>Proyecto AguaMarina7</span></span></figcaption>
+    </figure>
+    <figure>
+     <blockquote>Me gusto todo, la atención, el interes que tienen en que el producto terminado sea lo que uno tenía en mente. La website en si es bastante completa y lo de la vista en <span class="num">360</span> ayuda muchisimo a que las personas conozcan y dimensionen bien un proyecto.</blockquote>
+     <figcaption><span class="av" aria-hidden="true">MB</span><span><strong>María Alejandra Betancourt</strong><span>Proyecto SeouLive</span></span></figcaption>
+    </figure>
+   </div>
+   <div class="tc-nav">
+    <div class="tc-dots"></div>
+    <div class="tc-arrows">
+     <button type="button" data-dir="-1" aria-label="Testimonio anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+     <button type="button" data-dir="1" aria-label="Testimonio siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- DRONE -->
 <section id="drone" data-t="l">
  <div class="g">
-  <div style="--d:1/8;--r:1;--m:1/-1"><p class="eb">07 — Drone</p><h2 style="margin-top:clamp(28px,4vw,64px)" data-s="-.04">¿Videos 4K? Claro que sí</h2></div>
+  <div style="--d:1/8;--r:1;--m:1/-1"><p class="eb">08 — Drone</p><h2 style="margin-top:clamp(28px,4vw,64px)" data-s="-.04">¿Videos 4K? Claro que sí</h2></div>
   <div class="drone-copy" style="--d:9/13;--r:1;--m:1/-1"><p class="b">Grabamos dentro y fuera de la obra para mostrar lo que ninguna foto a nivel de calle alcanza: la escala real, el terreno y cómo el proyecto se asienta en su entorno.</p><a class="btn" href="/videos">Cotizar un video</a></div>
   <div class="drone-visual" style="--d:1/7;--r:2;--m:1/-1">
    <div class="m" data-s=".08">
@@ -449,7 +503,7 @@ section{overflow-x:clip}
 <!-- TOUR -->
 <section id="tour" data-t="d">
  <div class="g">
-  <div class="tour-copy" style="--d:1/8;--r:1;--m:1/-1"><p class="eb">08 — Tour experience</p><h2 style="margin-top:clamp(28px,4vw,64px)" data-s="-.05">Prueba nuestro Tour 360°</h2></div>
+  <div class="tour-copy" style="--d:1/8;--r:1;--m:1/-1"><p class="eb">09 — Tour experience</p><h2 style="margin-top:clamp(28px,4vw,64px)" data-s="-.05">Prueba nuestro Tour 360°</h2></div>
   <a class="tour-card-link tour-card" href="https://app.arnet.do/p/iCK6MiU6j2YhU5a9qC7Hv4wj" target="_blank" rel="noopener noreferrer" style="--d:9/13;--r:1;--m:1/-1">
    <div class="fr"><div class="m" data-s=".06"><img class="im" src="style/images/opt/69e16a7b-616b-4942-bece-47f59a5b79c4-825.webp" srcset="style/images/opt/69e16a7b-616b-4942-bece-47f59a5b79c4-480.webp 480w, style/images/opt/69e16a7b-616b-4942-bece-47f59a5b79c4-825.webp 825w" sizes="(max-width:900px) 100vw, 40vw" alt="" loading="lazy" decoding="async"><div class="ring">360°</div></div></div>
    <div class="tour-overlay"><span class="eyebrow">01 — Modelo 360</span><span class="title">Casa en las Montañas</span></div>
@@ -460,7 +514,7 @@ section{overflow-x:clip}
 
 <!-- CONTACTO -->
 <section id="end" data-t="d">
- <div><p class="eb">09 — Contacto</p><h2 class="z" style="margin-top:clamp(30px,5vw,70px)" data-s="-.04">Recórrelo<span>antes.</span></h2>
+ <div><p class="eb">10 — Contacto</p><h2 class="z" style="margin-top:clamp(30px,5vw,70px)" data-s="-.04">Recórrelo<span>antes.</span></h2>
  <div class="endimg m" data-s=".08"><img class="im" src="https://picsum.photos/seed/arnet-end-arch/700/1030" alt="" loading="lazy" decoding="async"></div>
  <div class="mw"><a class="btn o" href="mailto:contacto@arnet.com">contacto@arnet.com</a></div></div>
 </section>
@@ -562,6 +616,7 @@ const D=[
 ['plans','r',72,6,24,-.14,0,.28,.004,0,1],['plans','c',56,54,12,.25,0,.4,0,0,0],['plans','s',92,72,5,.5,2,.5,.02,20,0],['plans','f',-8,70,32,-.2,28,.1,0,0,1],['plans','p',60,86,.9,.6,0,.7,0,0,1],['plans','l',0,50,55,-.08,0,.35,0,0,1],
 ['int','f',62,8,36,-.22,30,.1,0,0,1],['int','c',44,24,14,-.12,0,.35,0,0,1],['int','a',88,44,12,.3,2,.4,0,0,0],['int','r',-6,62,26,-.1,0,.25,.004,0,1],['int','s',40,88,6,.5,1,.5,-.02,25,0],['int','c',90,90,7,.6,3,.3,0,0,1],['int','p',22,50,.9,.6,0,.7,0,0,1],
 ['portfolio','f',62,6,38,-.22,30,.1,0,0,1],['portfolio','c',46,26,14,-.12,0,.35,0,0,1],['portfolio','r',-6,58,26,-.1,0,.25,.004,0,0],['portfolio','s',90,50,6,.5,2,.5,.02,15,0],['portfolio','p',34,44,.9,.6,0,.7,0,0,1],
+['testi','f',-8,58,34,-.2,28,.1,0,0,1],['testi','c',88,12,12,-.12,0,.3,0,0,1],['testi','p',38,80,.9,.6,0,.7,0,0,1],
 ['tour','c',52,10,16,-.1,0,.4,0,0,1],['tour','s',90,80,6,.5,2,.5,.02,15,0],['tour','p',60,60,1,.7,0,.8,0,0,1],['tour','l',0,92,60,.08,0,.4,0,0,1],
 ['end','f',60,6,44,-.22,30,.12,0,0,1],['end','r',66,18,30,-.1,0,.3,.005,0,1],['end','c',82,54,10,.4,0,.4,0,0,1],['end','s',10,72,5,.5,2,.5,.02,15,0],['end','p',50,40,1,.7,0,.8,0,0,1],['end','c',4,50,14,-.14,2,.3,0,0,0]];
 /* tier 0 gets no decorative layers at all; tier 1 keeps them but drops the
@@ -704,6 +759,53 @@ function frame(){
 }
 addEventListener('scroll',schedule,{passive:true});
 schedule();
+</script>
+<script>
+/* Testimonial carousel: arrows, dots, keyboard and swipe. It advances on its
+   own only while on screen, waits during hover/focus, and stops for good once
+   the visitor takes control. */
+(function(){
+  var box=document.querySelector('#testi .tc');
+  if(!box)return;
+  var slides=box.querySelectorAll('figure'),dots=box.querySelector('.tc-dots'),
+      i=0,timer=0,seen=false,held=false,manual=false,x0=null;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    for(var k=0;k<slides.length;k++){
+      slides[k].classList.toggle('on',k===i);
+      slides[k].classList.toggle('before',k<i);
+      dots.children[k].setAttribute('aria-current',k===i);
+    }
+  }
+  function auto(){
+    clearInterval(timer);
+    if(seen&&!held&&!manual&&!window.__reduce)timer=setInterval(function(){show(i+1)},8000);
+  }
+  function pick(n){manual=true;auto();show(n)}
+  slides.forEach(function(s,k){
+    var b=document.createElement('button');b.type='button';
+    b.setAttribute('aria-label','Ver testimonio '+(k+1));
+    b.onclick=function(){pick(k)};dots.appendChild(b);
+  });
+  box.querySelectorAll('[data-dir]').forEach(function(b){b.onclick=function(){pick(i+Number(b.dataset.dir))}});
+  box.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')pick(i-1);else if(e.key==='ArrowRight')pick(i+1);
+  });
+  var track=box.querySelector('.tc-track');
+  track.addEventListener('pointerdown',function(e){x0=e.clientX});
+  track.addEventListener('pointerup',function(e){
+    if(x0!==null&&Math.abs(e.clientX-x0)>40)pick(i+(e.clientX<x0?1:-1));
+    x0=null;
+  });
+  track.addEventListener('pointercancel',function(){x0=null});
+  box.addEventListener('mouseenter',function(){held=true;auto()});
+  box.addEventListener('mouseleave',function(){held=false;auto()});
+  box.addEventListener('focusin',function(){held=true;auto()});
+  box.addEventListener('focusout',function(){held=false;auto()});
+  show(0);
+  if('IntersectionObserver' in window)
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;auto()},{threshold:.35}).observe(box);
+})();
 </script>
 <script>
 /* The drone clip is decorative and weighs ~4MB, so it only runs while it is on
